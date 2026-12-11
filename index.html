@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lattice Works — AI agents for real operations</title>
-<meta name="claude:search" content="A one-page marketing website for an AI agency that designs, builds and runs AI agents and automations for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page.">
+<meta name="claude:search" content="A one-page marketing website for an AI agency that designs, builds and runs AI agents and automations for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -131,6 +131,10 @@ form .btn{background:var(--ink);color:var(--bg);border-color:var(--ink);justify-
 footer{background:#0a0a0a;color:#a8a8a8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .logo{color:#f2f2f2}
+/* reactive lattice background */
+.fxhost{position:relative;isolation:isolate;overflow:hidden}
+.fxhost>.wrap{position:relative;z-index:1}
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 /* scroll reveal: slides up when scrolling down, down when scrolling up */
 .rv{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .rv[data-from=top]{transform:translateY(-36px)}
@@ -160,7 +164,7 @@ footer .logo{color:#f2f2f2}
  </div>
 </nav>
 
-<header class="hero band" id="top">
+<header class="hero band fxhost" id="top">
  <div class="wrap">
   <div class="top">
    <h1>AI agents that do real work inside your business.</h1>
@@ -194,7 +198,7 @@ footer .logo{color:#f2f2f2}
  </div>
 </section>
 
-<section class="band dark" id="engage">
+<section class="band dark fxhost" id="engage">
  <div class="wrap">
   <div class="head"><h2>Ways to work with us</h2><p class="lede">Fixed scope and fixed fee for each engagement, agreed before we start. Pricing depends on systems and scale, so we quote after a short call.</p></div>
   <div class="grid" id="plans"></div>
@@ -293,6 +297,53 @@ const faqs=[
 ];
 $('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 $('#yr').textContent=new Date().getFullYear();
+
+/* reactive lattice background: dots swell and link to the pointer, signals run along the grid */
+const still2=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lattice(host,opt){
+ const cv=document.createElement('canvas');cv.className='fx';cv.setAttribute('aria-hidden','true');host.prepend(cv);
+ const ctx=cv.getContext('2d');
+ const G=opt.gap,R=opt.reach;
+ let W=0,H=0,dpr=1,col='#000',dots=[],pulses=[],ptr={x:-1e4,y:-1e4,tx:-1e4,ty:-1e4,on:false},vis=false,raf=0,t0=performance.now(),last=0;
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  col=(opt.color||getComputedStyle(host).color);dots=[];const ox=(W%G)/2,oy=(H%G)/2;for(let y=oy;y<=H;y+=G)for(let x=ox;x<=W;x+=G)dots.push(x,y);if(still2||!vis)frame(performance.now())};
+ const spawn=(x,y)=>{const ox=(W%G)/2,oy=(H%G)/2;const gx=Math.round((x-ox)/G)*G+ox,gy=Math.round((y-oy)/G)*G+oy;const d=[[1,0],[-1,0],[0,1],[0,-1]][Math.random()*4|0];pulses.push({x:gx,y:gy,dx:d[0],dy:d[1],s:0,life:6+Math.random()*10|0,sp:opt.speed*(0.7+Math.random()*.6)})};
+ function frame(now){
+  const dt=Math.min(now-(last||now),50);last=now;
+  if(!ptr.on){const k=(now-t0)/1000;ptr.tx=W*(.5+.32*Math.sin(k*.37)),ptr.ty=H*(.5+.3*Math.sin(k*.53+1))}
+  ptr.x+=(ptr.tx-ptr.x)*.12;ptr.y+=(ptr.ty-ptr.y)*.12;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=col;ctx.strokeStyle=col;
+  const px=still2?-1e4:ptr.x,py=still2?-1e4:ptr.y;
+  if(!still2){const sg=ctx.createRadialGradient(px,py,0,px,py,R*1.5);sg.addColorStop(0,col);sg.addColorStop(1,'transparent');ctx.globalAlpha=opt.spot;ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);ctx.fillStyle=col}
+  ctx.lineWidth=1;
+  for(let i=0;i<dots.length;i+=2){const x=dots[i],y=dots[i+1],dx=x-px,dy=y-py,d=Math.sqrt(dx*dx+dy*dy),f=d<R?1-d/R:0;
+   const push=f*f*opt.push,nx=d?x+dx/d*push:x,ny=d?y+dy/d*push:y;
+   ctx.globalAlpha=opt.base+f*opt.glow;ctx.beginPath();ctx.arc(nx,ny,opt.dot+f*2.4,0,6.283);ctx.fill();
+   if(f>.45){ctx.globalAlpha=(f-.45)*opt.link;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(nx,ny);ctx.stroke()}}
+  if(!still2){
+   if(Math.random()<dt/opt.every)spawn(Math.random()*W,Math.random()*H);
+   ctx.lineWidth=2;ctx.lineCap='round';
+   pulses=pulses.filter(p=>{p.s+=p.sp*dt/1000;if(p.s>=G){p.x+=p.dx*G;p.y+=p.dy*G;p.s-=G;p.life--;if(Math.random()<.35){const t=p.dx;p.dx=p.dy;p.dy=t*(Math.random()<.5?1:-1);if(!p.dx&&!p.dy)p.dx=1}}
+    const hx=p.x+p.dx*p.s,hy=p.y+p.dy*p.s,tl=G*1.6,g=ctx.createLinearGradient(hx-p.dx*tl,hy-p.dy*tl,hx,hy);
+    g.addColorStop(0,'transparent');g.addColorStop(1,col);ctx.globalAlpha=Math.min(1,p.life/3)*opt.pulse;ctx.strokeStyle=g;
+    ctx.beginPath();ctx.moveTo(hx-p.dx*tl,hy-p.dy*tl);ctx.lineTo(hx,hy);ctx.stroke();
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(hx,hy,2.4,0,6.283);ctx.fill();
+    return p.life>0&&hx>-G&&hx<W+G&&hy>-G&&hy<H+G});
+   ctx.strokeStyle=col}
+  ctx.globalAlpha=1;
+  if(vis&&!still2)raf=requestAnimationFrame(frame);
+ }
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();ptr.tx=e.clientX-r.left;ptr.ty=e.clientY-r.top;if(!ptr.on){ptr.on=true}});
+ host.addEventListener('pointerleave',()=>{ptr.on=false});
+ host.addEventListener('pointerdown',e=>{if(still2)return;const r=host.getBoundingClientRect();for(let i=0;i<6;i++)spawn(e.clientX-r.left,e.clientY-r.top)});
+ const sizer=new ResizeObserver(size);sizer.observe(host);
+ const seen=new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis){last=0;raf=requestAnimationFrame(frame)}});seen.observe(host);
+ const themeWatch=new MutationObserver(()=>{col=(opt.color||getComputedStyle(host).color)});themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{col=(opt.color||getComputedStyle(host).color)});
+}
+const fine=matchMedia('(pointer:fine)').matches;
+lattice($('#top'),{gap:fine?26:30,reach:fine?170:130,dot:1.2,base:.24,glow:.45,link:.3,push:10,speed:150,every:260,pulse:.7,spot:.07});
+lattice($('#engage'),{color:'#b8f5d0',gap:30,reach:190,dot:1.1,base:.16,glow:.6,link:.4,push:8,speed:130,every:420,pulse:.9,spot:.08});
 
 /* scroll reveal, both directions */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
