@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lattice Works — AI agents for real operations</title>
-<meta name="claude:search" content="A one-page marketing website for an AI agency that runs Facebook and Google ads, replies to new leads instantly and books them automatically, and builds AI agents for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with a monthly pricing table of four packages, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
+<title>Lattice Works — Ads and AI booking for home services and med spas</title>
+<meta name="claude:search" content="A one-page marketing website for an agency serving home services and med spas that runs Facebook and Google ads, replies to new leads instantly and books them automatically, and builds AI agents for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with a monthly pricing table of four packages, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -208,18 +208,18 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
 <header class="hero band fxhost" id="top">
  <div class="wrap">
   <div class="top">
-   <h1 id="headline">AI agents that do real work inside your business.</h1>
+   <h1 id="headline">More booked jobs for home services and med spas.</h1>
    <div>
-    <p>We design, build and run AI agents and automations that plug into the tools your team already uses — with measured accuracy, human sign-off where it matters, and code you own.</p>
-    <div class="cta"><a class="btn solid" href="#contact">Book a discovery call</a><a class="btn" href="#process">See how we work</a></div>
+    <p>We run your Facebook and Google ads, then our AI replies to every new lead within seconds, asks your qualifying questions and books them straight into your calendar — day or night.</p>
+    <div class="cta"><a class="btn solid" href="#contact">Book a discovery call</a><a class="btn" href="#engage">See pricing</a></div>
    </div>
   </div>
 
-  <div class="run" aria-label="Example of an agent handling a support email">
-   <div class="runhead"><span><span class="dot"></span><b>Support agent</b> · example run</span><span id="runstate">Running</span></div>
+  <div class="run" aria-label="Example of a new lead being answered and booked automatically">
+   <div class="runhead"><span><span class="dot"></span><b>Lead booking</b> · example run</span><span id="runstate">Running</span></div>
    <ol class="steps" id="steps"></ol>
    <div class="log" id="log" aria-live="off"></div>
-   <p class="note">An illustrative workflow, not client data. Every step is logged, and anything outside policy goes to a person.</p>
+   <p class="note">An illustrative example, not client data. You choose the questions, and anything unusual is passed to you.</p>
   </div>
  </div>
 </header>
@@ -265,8 +265,8 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
 <section class="band contact" id="contact">
  <div class="wrap cgrid">
   <div>
-   <h2>Tell us what's slowing your team down.</h2>
-   <p class="lede">A 30-minute call to look at one workflow. You'll leave with an honest view of whether AI is the right fix — and what it would take.</p>
+   <h2>Let's fill your calendar.</h2>
+   <p class="lede">A 30-minute call about where your leads come from and how many you miss. You'll leave with an honest view of what ads and instant AI follow-up could do for you.</p>
    <p class="mail">Or email us at <a href="mailto:hello@latticeworks.example">hello@latticeworks.example</a></p>
   </div>
   <form id="form" novalidate>
@@ -278,7 +278,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
     <div><label for="company">Company <small>(optional)</small></label><input id="company" name="company" autocomplete="organization"></div>
     <div><label for="interest">Interested in</label><select id="interest" name="interest"><option>Not sure yet</option><option>AI agents</option><option>Facebook ads</option><option>Instant leads and booking</option><option>Google ads</option></select></div>
    </div>
-   <div id="f-msg"><label for="msg">What would you like to automate?</label><textarea id="msg" name="msg"></textarea><div class="err">A sentence or two is enough.</div></div>
+   <div id="f-msg"><label for="msg">Tell us about your business</label><textarea id="msg" name="msg"></textarea><div class="err">A sentence or two is enough.</div></div>
    <button class="btn" type="submit">Send enquiry</button>
    <div class="done-msg" id="done" role="status"></div>
   </form>
@@ -289,7 +289,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
 <footer class="band" style="padding-block:40px">
  <div class="wrap">
   <a class="logo" href="#top"><svg width="22" height="22"><use href="#i-logo"/></svg>Lattice Works</a>
-  <span>AI agents, automation and strategy.</span>
+  <span>Ads and AI booking for home services and med spas.</span>
   <span>© <span id="yr"></span> Lattice Works · Sample name and address — replace with yours.</span>
  </div>
 </footer>
@@ -336,9 +336,8 @@ const faqs=[
  ['Is ad spend included in the price?','No. You pay ad spend directly to Meta or Google on your own card, usually $1,000 to $1,500 a month. Our fee covers building and running the ads and the AI follow-up and booking.'],
  ['Is there a long contract?','No. All plans are month to month.'],
  ['Which AI models do you use?','Whichever fits the task on accuracy, speed, cost and data rules. We design systems so the model can be swapped without a rebuild.'],
- ['Do we need clean data first?','Rarely. Most projects start with the documents and systems you already have. If data quality blocks a use case, the audit will say so.'],
+ ['Who do you work with?','Home service businesses, such as roofers, HVAC, plumbers and cleaners, and med spas.'],
  ['How do you stop the AI making mistakes?','We measure error rates before launch, limit what an agent may do on its own, route uncertain cases to people and log every action for review.'],
- ['Can it run inside our own cloud?','Yes. We regularly deploy into AWS, Azure and Google Cloud accounts owned by the client.'],
  ['What happens after launch?','You can take it over with our handover docs and training, or keep us on a monthly plan to run and improve it.']
 ];
 $('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
@@ -430,11 +429,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 
 /* agent run animation */
 const steps=[
- {i:'mail',t:'Email arrives',s:'"My order hasn\'t shipped"',log:'inbox → new message from customer'},
- {i:'tag',t:'Classify intent',s:'Shipping delay · high confidence',log:'classify → intent=shipping_delay'},
- {i:'db',t:'Look up order',s:'Order system via API',log:'orders.get → status=awaiting_stock'},
- {i:'pen',t:'Draft reply',s:'Policy-checked, with new ETA',log:'draft → reply with ETA + 10% voucher'},
- {i:'check',t:'Human approves',s:'Voucher needs sign-off',log:'review → approved by agent lead · sent'}
+ {i:'ads',t:'New lead',s:'Facebook ad form · "Roof inspection"',log:'lead → new form from Facebook ad'},
+ {i:'mail',t:'Instant reply',s:'Text sent in seconds',log:'sms → "Hi Sam, thanks for reaching out…"'},
+ {i:'tag',t:'Qualify',s:'Address, timing, job type',log:'qualify → in service area · wants this week'},
+ {i:'bolt',t:'Book',s:'Picks an open slot',log:'calendar → Thu 10:00 booked'},
+ {i:'check',t:'Confirmed',s:'Reminders set',log:'confirm → reminders scheduled · owner notified'}
 ];
 const ol=$('#steps'),log=$('#log'),st=$('#runstate');
 ol.innerHTML=steps.map(s=>`<li class="step"><div class="ic">${icon(s.i)}</div><div><b>${s.t}</b><br><span>${s.s}</span></div></li>`).join('');
