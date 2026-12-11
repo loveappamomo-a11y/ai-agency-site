@@ -131,7 +131,11 @@ form .btn{background:var(--ink);color:var(--bg);border-color:var(--ink);justify-
 footer{background:#0a0a0a;color:#a8a8a8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .logo{color:#f2f2f2}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* scroll reveal: slides up when scrolling down, down when scrolling up */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv[data-from=top]{transform:translateY(-36px)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -289,6 +293,21 @@ const faqs=[
 ];
 $('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 $('#yr').textContent=new Date().getFullYear();
+
+/* scroll reveal, both directions */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const groups=['.head','#svc','#proc','#plans','#rows','#faqs','.cgrid','footer .wrap'];
+ const els=[];
+ for(const g of groups)for(const box of document.querySelectorAll(g)){
+  const kids=[...box.children];
+  kids.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',Math.min(i,5)*90+'ms');els.push(el)});
+ }
+ const revealer=new IntersectionObserver(es=>{for(const e of es){
+  if(e.isIntersecting){e.target.classList.add('in')}
+  else{e.target.classList.remove('in');e.target.dataset.from=e.boundingClientRect.top<0?'top':'bottom'}
+ }},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ els.forEach(el=>revealer.observe(el));
+}
 
 /* agent run animation */
 const steps=[
