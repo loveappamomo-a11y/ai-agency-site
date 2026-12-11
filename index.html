@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lattice Works — AI agents for real operations</title>
-<meta name="claude:search" content="A one-page marketing website for an AI agency that runs Facebook and Google ads, replies to new leads instantly and books them automatically, and builds AI agents for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
+<meta name="claude:search" content="A one-page marketing website for an AI agency that runs Facebook and Google ads, replies to new leads instantly and books them automatically, and builds AI agents for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with a monthly pricing table of four packages, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -75,6 +75,12 @@ nav .btn{min-height:44px}
 #svc{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1100px){#svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#svc{grid-template-columns:minmax(0,1fr)}}
+#plans{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){#plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#plans{grid-template-columns:minmax(0,1fr)}}
+.price{font:700 clamp(26px,2.4vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap;color:#f2f2f2;letter-spacing:-.02em}
+.price small{font:500 15px Inter,sans-serif;color:#a8a8a8;margin-left:2px}
+.plan .setup{font-size:14px;color:var(--mint)!important;margin-top:-6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .card .ic{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .card .ic svg{width:22px;height:22px}
@@ -194,7 +200,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
 <nav aria-label="Main">
  <div class="wrap">
   <a class="logo" href="#top"><svg width="24" height="24"><use href="#i-logo"/></svg>Lattice Works</a>
-  <div class="links"><a href="#services">Services</a><a href="#process">Process</a><a href="#engage">Engagements</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#process">Process</a><a href="#engage">Pricing</a><a href="#faq">FAQ</a></div>
   <a class="btn solid" href="#contact">Book a call</a>
  </div>
 </nav>
@@ -237,7 +243,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
 
 <section class="band dark fxhost" id="engage">
  <div class="wrap">
-  <div class="head"><h2>Ways to work with us</h2><p class="lede">Fixed scope and fixed fee for each engagement, agreed before we start. Pricing depends on systems and scale, so we quote after a short call.</p></div>
+  <div class="head"><h2>Simple monthly pricing</h2><p class="lede">One monthly fee for running your ads and AI booking. Ad spend is separate: you pay it directly to Meta or Google on your own card, usually $1,000 to $1,500 a month.</p></div>
   <div class="grid" id="plans"></div>
  </div>
 </section>
@@ -311,11 +317,12 @@ const proc=[
 $('#proc').innerHTML=proc.map(p=>`<div><span class="wk">${p.w}</span><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
 
 const plans=[
- {t:'AI audit',g:'2 weeks',d:'A review of your operations with a ranked list of automation opportunities, risks and expected effort.',l:['Stakeholder interviews','Data and systems review','Written roadmap']},
- {t:'Build sprint',g:'4–6 weeks',f:1,d:'One production agent or automation, from discovery to launch, integrated with your stack.',l:['Evaluation suite on your data','Integrations and approvals','Handover and training']},
- {t:'Managed AI',g:'Monthly',d:'We operate and improve your AI systems so your team doesn\'t have to keep up with every model release.',l:['Monitoring and alerting','Quality reports','New workflows as you grow']}
+ {t:'Founding client rate',g:'First 2 clients only',f:1,p:'$1,000',s:'No setup fee · month to month',d:'A lower rate for our first two clients while we build our first case studies together.',l:['Month-to-month, no long contract','No setup fee','You pay ad spend directly to Meta or Google']},
+ {t:'Standard',g:'Meta ads + AI booking',p:'$1,500–$2,000',s:'+ $500–$1,000 one-time setup',d:'Facebook and Instagram ads that bring in leads, with AI that follows up and books them.',l:['Ads and lead forms built for you','AI text and call responder','Calendar booking and reminders']},
+ {t:'Full',g:'Meta + Google + AI booking',p:'$2,500–$3,000',s:'+ $1,000 one-time setup',d:'Everything in Standard, plus Google search ads and campaigns that bring past clients back.',l:['Meta and Google ads','AI follow-up and booking','Past-client reactivation']},
+ {t:'AI booking only',g:'No ads',p:'$500–$750',s:'+ $500 one-time setup',d:'For businesses that already get leads but miss calls. AI answers, follows up and books for you.',l:['AI text and call responder','Instant follow-up on every lead','Calendar booking and reminders']}
 ];
-$('#plans').innerHTML=plans.map(p=>`<article class="card plan${p.f?' feat':''}"><span class="tag">${p.g}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact">Ask for a quote</a></article>`).join('');
+$('#plans').innerHTML=plans.map(p=>`<article class="card plan${p.f?' feat':''}"><span class="tag">${p.g}</span><h3>${p.t}</h3><div class="price">${p.p}<small>/month</small></div><p class="setup">${p.s}</p><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact">Book a call</a></article>`).join('');
 
 const rows=[
  ['Measured, not demoed','Every system ships with an evaluation set built from your own examples, so accuracy is a number you can track.'],
@@ -326,6 +333,8 @@ const rows=[
 $('#rows').innerHTML=rows.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
 
 const faqs=[
+ ['Is ad spend included in the price?','No. You pay ad spend directly to Meta or Google on your own card, usually $1,000 to $1,500 a month. Our fee covers building and running the ads and the AI follow-up and booking.'],
+ ['Is there a long contract?','No. All plans are month to month.'],
  ['Which AI models do you use?','Whichever fits the task on accuracy, speed, cost and data rules. We design systems so the model can be swapped without a rebuild.'],
  ['Do we need clean data first?','Rarely. Most projects start with the documents and systems you already have. If data quality blocks a use case, the audit will say so.'],
  ['How do you stop the AI making mistakes?','We measure error rates before launch, limit what an agent may do on its own, route uncertain cases to people and log every action for review.'],
