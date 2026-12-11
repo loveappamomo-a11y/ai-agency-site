@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lattice Works — AI agents for real operations</title>
-<meta name="claude:search" content="A one-page marketing website for an AI agency that designs, builds and runs AI agents and automations for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
+<meta name="claude:search" content="A one-page marketing website for an AI agency that runs Facebook and Google ads, replies to new leads instantly and books them automatically, and builds AI agents for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -184,6 +184,9 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v4a2 2 0 0 0 2 2h7"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+ <symbol id="i-ads" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M8 14l1 5h2"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m13 12-3 4h4l-3 4"/></symbol>
+ <symbol id="i-google" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/><path d="M8 12.5l2-3 2 2 2-3"/></symbol>
  <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4v16M10 4v16M4 10h16M4 16h16"/><circle cx="17" cy="7" r="2.2" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
@@ -220,7 +223,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
 <main>
 <section class="band" id="services">
  <div class="wrap">
-  <div class="head"><h2>What we build</h2><p class="lede">Focused systems with a clear job, a clear owner and a number that says whether they work.</p></div>
+  <div class="head"><h2>What we build</h2><p class="lede">Ads that bring in new leads, and AI that answers and books them while you get on with the work.</p></div>
   <div class="grid" id="svc"></div>
  </div>
 </section>
@@ -267,7 +270,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);fil
    </div>
    <div class="two">
     <div><label for="company">Company <small>(optional)</small></label><input id="company" name="company" autocomplete="organization"></div>
-    <div><label for="interest">Interested in</label><select id="interest" name="interest"><option>Not sure yet</option><option>AI agents</option><option>Workflow automation</option><option>Knowledge assistant</option><option>Strategy and audit</option></select></div>
+    <div><label for="interest">Interested in</label><select id="interest" name="interest"><option>Not sure yet</option><option>AI agents</option><option>Facebook ads</option><option>Instant leads and booking</option><option>Google ads</option></select></div>
    </div>
    <div id="f-msg"><label for="msg">What would you like to automate?</label><textarea id="msg" name="msg"></textarea><div class="err">A sentence or two is enough.</div></div>
    <button class="btn" type="submit">Send enquiry</button>
@@ -293,9 +296,9 @@ const icon=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 const services=[
  {i:'bot',t:'AI agents',d:'Agents that read, decide and act across your systems: triaging tickets, processing documents, updating records.',l:['Tool use with your APIs','Human-in-the-loop approvals','Full audit trail']},
- {i:'flow',t:'Workflow automation',d:'Replace copy-paste and manual hand-offs with reliable pipelines that call AI only where it adds value.',l:['CRM, helpdesk and ERP integrations','Retries and alerting','Runs in your cloud or ours']},
- {i:'search',t:'Knowledge assistants',d:'Search and answer over your documents, wiki and tickets — with sources cited and permissions respected.',l:['Retrieval over your own data','Answers with citations','Access matches your SSO groups']},
- {i:'map',t:'Strategy and audit',d:'Find the workflows where AI pays off, and the ones where it does not, before you spend on building.',l:['Process mapping','Risk and data review','A ranked roadmap']}
+ {i:'ads',t:'Facebook ads',d:'We run your Facebook and Instagram campaigns: creative, audiences and budgets, tested and tuned every week.',l:['Ad copy and creative variants','Audience and budget testing','Weekly cost-per-lead reports']},
+ {i:'bolt',t:'Instant leads, booked automatically',d:'Every new lead gets a reply within seconds, answers a few qualifying questions and books straight into your calendar.',l:['Instant replies by text and email','Qualifying questions you choose','Booked into your calendar, with reminders']},
+ {i:'google',t:'Google ads',d:'Search campaigns that reach people already looking for what you sell, with keywords, ads and bids managed for you.',l:['Keyword and competitor research','Search and Performance Max campaigns','Conversion tracking set up properly']}
 ];
 $('#svc').innerHTML=services.map(s=>`<article class="card"><div class="ic">${icon(s.i)}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 
@@ -383,7 +386,7 @@ lattice($('#engage'),{color:'#b8f5d0',gap:30,reach:190,dot:1.1,base:.16,glow:.6,
 {
  const h=$('#headline');const words=h.textContent.split(' ');h.setAttribute('aria-label',h.textContent);
  h.innerHTML=words.map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
- const caps=['AI agents','Workflow automation','Retrieval and search','Evaluation suites','Human approvals','CRM and helpdesk integrations','Document processing','Monitoring and alerts'];
+ const caps=['Facebook ads','Google ads','Instant lead replies','Automatic booking','AI agents','Lead qualification','Calendar reminders','Weekly reporting'];
  const one=caps.map(c=>`<span>${c}</span>`).join('');$('#strip').innerHTML=one+one;
  const bar=$('#prog');const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};addEventListener('scroll',onScroll,{passive:true});onScroll();
  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
