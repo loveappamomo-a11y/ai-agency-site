@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lattice Works — AI agents for real operations</title>
+<meta name="claude:search" content="A one-page marketing website for an AI agency that designs, builds and runs AI agents and automations for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, engineering-led; confident without hype.
+   IDEA: a live run log — the page behaves like an agent's control panel.
+   PICTURE: an agent workflow running step by step, with its trace beside it.
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk 700 + Inter.
+   LAYOUT: full-bleed mint hero holding title and the running agent; white bands after; black footer. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mute:light-dark(#4a4a4a,#a8a8a8);
+ --line:light-dark(#e3e3e3,#262626);--card:light-dark(#f6f6f6,#141414);
+ --mint:#b8f5d0;--mintink:#0a0a0a;--hero:light-dark(#b8f5d0,#0a0a0a);--heroink:light-dark(#0a0a0a,#b8f5d0);
+ --panel:#0a0a0a;--panelink:#f2f2f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.6vw,64px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:20px;line-height:1.25}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+:focus-visible{outline:3px solid #1f9d5c;outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:transparent;color:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--heroink);color:var(--hero);border-color:var(--heroink)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--hero) 88%,transparent);backdrop-filter:blur(12px);color:var(--heroink);border-bottom:1px solid color-mix(in srgb,var(--heroink) 14%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px "Space Grotesk",sans-serif;text-decoration:none;min-height:44px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:color-mix(in srgb,var(--heroink) 10%,transparent)}
+nav .btn{min-height:44px}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink);padding-top:clamp(40px,6vw,80px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero .top p{font-size:clamp(17px,1.6vw,19px);max-width:52ch;opacity:.86}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+/* agent run panel */
+.run{margin-top:clamp(32px,5vw,56px);background:var(--panel);color:var(--panelink);border-radius:20px;padding:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);border:1px solid #222}
+.runhead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:#a8a8a8}
+.runhead b{color:#f2f2f2;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:8px;box-shadow:0 0 0 4px rgba(184,245,208,.15)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.step{position:relative;background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:14px;min-height:132px;display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s,transform .3s}
+.step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-11px;width:12px;height:2px;background:#333}
+.step .ic{width:34px;height:34px;border-radius:10px;background:#1f1f1f;display:grid;place-items:center;color:#a8a8a8}
+.step .ic svg{width:18px;height:18px}
+.step b{font:600 15px/1.25 Inter,sans-serif}
+.step span{font-size:13px;color:#9a9a9a;line-height:1.4}
+.step.done{border-color:#2f5a42}.step.done .ic{background:#163323;color:var(--mint)}
+.step.on{border-color:var(--mint);background:#10201a;transform:translateY(-3px)}.step.on .ic{background:var(--mint);color:#0a0a0a}
+.log{background:#050505;border:1px solid #222;border-radius:14px;padding:14px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c9c9c9;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.log div{white-space:pre-wrap;overflow-wrap:anywhere}
+.log .t{color:#6b6b6b}.log .k{color:var(--mint)}
+.note{font-size:13px;color:#8a8a8a;grid-column:1/-1}
+
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.step{min-height:0;flex-direction:row;align-items:center;padding:12px}.step .ic{flex:none}.step:not(:last-child)::after{top:auto;bottom:-9px;left:30px;right:auto;width:2px;height:8px}.step span{display:none}.log{max-height:170px}}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+@media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.card .ic svg{width:22px;height:22px}
+.card p{color:var(--mute)}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.card li{margin:3px 0}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.proc div{padding:24px 24px 0 0}
+.proc h3{margin-bottom:6px}.proc .wk{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:14px;display:block}
+.proc p{color:var(--mute)}
+@media(max-width:860px){.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}
+@media(max-width:520px){.proc{grid-template-columns:minmax(0,1fr)}}
+/* split band */
+.dark{background:#0a0a0a;color:#f2f2f2}
+.dark .lede,.dark .card p,.dark .card ul{color:#a8a8a8}
+.dark .card{background:#141414;border-color:#262626}
+.dark .card .ic{background:var(--mint);color:#0a0a0a}
+.plan .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#1f1f1f;color:var(--mint)}
+.plan.feat{border-color:var(--mint)}
+.plan .btn{margin-top:auto;align-self:flex-start;color:#f2f2f2}
+.plan.feat .btn{background:var(--mint);color:#0a0a0a;border-color:var(--mint)}
+/* principles */
+.rows{border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows p{color:var(--mute)}
+@media(max-width:700px){.rows div{grid-template-columns:minmax(0,1fr);gap:6px}}
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 18px/1.35 "Space Grotesk",sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Inter,sans-serif;flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--mute);max-width:70ch}
+/* contact */
+.contact{background:var(--hero);color:var(--heroink)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.contact .lede{color:inherit;opacity:.85;margin-top:16px}
+.mail{margin-top:24px;font-weight:600}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,36px);display:grid;gap:18px;box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+.err{color:#c62828;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad textarea{border-color:#c62828}
+:root[data-theme=dark] .err{color:#ff8a80}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .err{color:#ff8a80}}
+form .btn{background:var(--ink);color:var(--bg);border-color:var(--ink);justify-self:start}
+.done-msg{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px}
+.done-msg.show{display:block}
+.done-msg .btn{margin-top:12px;min-height:44px;background:transparent;color:var(--ink)}
+footer{background:#0a0a0a;color:#a8a8a8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer .logo{color:#f2f2f2}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 12 20 4 12V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+ <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="m15 17 2 2 4-4"/></symbol>
+ <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></symbol>
+ <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v4a2 2 0 0 0 2 2h7"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+ <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4v16M10 4v16M4 10h16M4 16h16"/><circle cx="17" cy="7" r="2.2" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="24" height="24"><use href="#i-logo"/></svg>Lattice Works</a>
+  <div class="links"><a href="#services">Services</a><a href="#process">Process</a><a href="#engage">Engagements</a><a href="#faq">FAQ</a></div>
+  <a class="btn solid" href="#contact">Book a call</a>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div class="top">
+   <h1>AI agents that do real work inside your business.</h1>
+   <div>
+    <p>We design, build and run AI agents and automations that plug into the tools your team already uses — with measured accuracy, human sign-off where it matters, and code you own.</p>
+    <div class="cta"><a class="btn solid" href="#contact">Book a discovery call</a><a class="btn" href="#process">See how we work</a></div>
+   </div>
+  </div>
+
+  <div class="run" aria-label="Example of an agent handling a support email">
+   <div class="runhead"><span><span class="dot"></span><b>Support agent</b> · example run</span><span id="runstate">Running</span></div>
+   <ol class="steps" id="steps"></ol>
+   <div class="log" id="log" aria-live="off"></div>
+   <p class="note">An illustrative workflow, not client data. Every step is logged, and anything outside policy goes to a person.</p>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="head"><h2>What we build</h2><p class="lede">Focused systems with a clear job, a clear owner and a number that says whether they work.</p></div>
+  <div class="grid" id="svc"></div>
+ </div>
+</section>
+
+<section class="band" id="process" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>From idea to production in weeks, not quarters</h2><p class="lede">Each stage ends with something you can see, test and decide on. You can stop after any of them.</p></div>
+  <div class="proc" id="proc"></div>
+ </div>
+</section>
+
+<section class="band dark" id="engage">
+ <div class="wrap">
+  <div class="head"><h2>Ways to work with us</h2><p class="lede">Fixed scope and fixed fee for each engagement, agreed before we start. Pricing depends on systems and scale, so we quote after a short call.</p></div>
+  <div class="grid" id="plans"></div>
+ </div>
+</section>
+
+<section class="band" id="principles">
+ <div class="wrap">
+  <div class="head"><h2>How we build</h2><p class="lede">The unglamorous parts are what make an AI system safe to rely on.</p></div>
+  <div class="rows" id="rows"></div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Questions we get asked</h2><p class="lede">Something else on your mind? Ask it on the call.</p></div>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap cgrid">
+  <div>
+   <h2>Tell us what's slowing your team down.</h2>
+   <p class="lede">A 30-minute call to look at one workflow. You'll leave with an honest view of whether AI is the right fix — and what it would take.</p>
+   <p class="mail">Or email us at <a href="mailto:hello@latticeworks.example">hello@latticeworks.example</a></p>
+  </div>
+  <form id="form" novalidate>
+   <div class="two">
+    <div id="f-name"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"><div class="err">Please enter your name.</div></div>
+    <div id="f-email"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email"><div class="err">Please enter a valid email address.</div></div>
+   </div>
+   <div class="two">
+    <div><label for="company">Company <small>(optional)</small></label><input id="company" name="company" autocomplete="organization"></div>
+    <div><label for="interest">Interested in</label><select id="interest" name="interest"><option>Not sure yet</option><option>AI agents</option><option>Workflow automation</option><option>Knowledge assistant</option><option>Strategy and audit</option></select></div>
+   </div>
+   <div id="f-msg"><label for="msg">What would you like to automate?</label><textarea id="msg" name="msg"></textarea><div class="err">A sentence or two is enough.</div></div>
+   <button class="btn" type="submit">Send enquiry</button>
+   <div class="done-msg" id="done" role="status"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="22" height="22"><use href="#i-logo"/></svg>Lattice Works</a>
+  <span>AI agents, automation and strategy.</span>
+  <span>© <span id="yr"></span> Lattice Works · Sample name and address — replace with yours.</span>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+const services=[
+ {i:'bot',t:'AI agents',d:'Agents that read, decide and act across your systems: triaging tickets, processing documents, updating records.',l:['Tool use with your APIs','Human-in-the-loop approvals','Full audit trail']},
+ {i:'flow',t:'Workflow automation',d:'Replace copy-paste and manual hand-offs with reliable pipelines that call AI only where it adds value.',l:['CRM, helpdesk and ERP integrations','Retries and alerting','Runs in your cloud or ours']},
+ {i:'search',t:'Knowledge assistants',d:'Search and answer over your documents, wiki and tickets — with sources cited and permissions respected.',l:['Retrieval over your own data','Answers with citations','Access matches your SSO groups']},
+ {i:'map',t:'Strategy and audit',d:'Find the workflows where AI pays off, and the ones where it does not, before you spend on building.',l:['Process mapping','Risk and data review','A ranked roadmap']}
+];
+$('#svc').innerHTML=services.map(s=>`<article class="card"><div class="ic">${icon(s.i)}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const proc=[
+ {t:'Discover',w:'Week 1',d:'We map one workflow end to end, collect real examples and agree what "good" means as a number.'},
+ {t:'Prototype',w:'Weeks 2–3',d:'A working version on your real data, scored against that number. You see where it succeeds and fails.'},
+ {t:'Ship',w:'Weeks 4–6',d:'Hardened, integrated and monitored, with approvals, logging and a rollback switch.'},
+ {t:'Run',w:'Ongoing',d:'We watch quality, tune prompts and models as they change, and report results monthly.'}
+];
+$('#proc').innerHTML=proc.map(p=>`<div><span class="wk">${p.w}</span><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
+
+const plans=[
+ {t:'AI audit',g:'2 weeks',d:'A review of your operations with a ranked list of automation opportunities, risks and expected effort.',l:['Stakeholder interviews','Data and systems review','Written roadmap']},
+ {t:'Build sprint',g:'4–6 weeks',f:1,d:'One production agent or automation, from discovery to launch, integrated with your stack.',l:['Evaluation suite on your data','Integrations and approvals','Handover and training']},
+ {t:'Managed AI',g:'Monthly',d:'We operate and improve your AI systems so your team doesn\'t have to keep up with every model release.',l:['Monitoring and alerting','Quality reports','New workflows as you grow']}
+];
+$('#plans').innerHTML=plans.map(p=>`<article class="card plan${p.f?' feat':''}"><span class="tag">${p.g}</span><h3>${p.t}</h3><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact">Ask for a quote</a></article>`).join('');
+
+const rows=[
+ ['Measured, not demoed','Every system ships with an evaluation set built from your own examples, so accuracy is a number you can track.'],
+ ['People stay in charge','Agents act inside limits you set. Refunds, contracts and anything unusual wait for a person to approve.'],
+ ['Your data stays yours','We work in your cloud where possible, use enterprise model terms that exclude training on your data, and keep access minimal.'],
+ ['No lock-in','You own the code, prompts and evaluation sets. Switch models or bring the work in-house whenever you like.']
+];
+$('#rows').innerHTML=rows.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+
+const faqs=[
+ ['Which AI models do you use?','Whichever fits the task on accuracy, speed, cost and data rules. We design systems so the model can be swapped without a rebuild.'],
+ ['Do we need clean data first?','Rarely. Most projects start with the documents and systems you already have. If data quality blocks a use case, the audit will say so.'],
+ ['How do you stop the AI making mistakes?','We measure error rates before launch, limit what an agent may do on its own, route uncertain cases to people and log every action for review.'],
+ ['Can it run inside our own cloud?','Yes. We regularly deploy into AWS, Azure and Google Cloud accounts owned by the client.'],
+ ['What happens after launch?','You can take it over with our handover docs and training, or keep us on a monthly plan to run and improve it.']
+];
+$('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+/* agent run animation */
+const steps=[
+ {i:'mail',t:'Email arrives',s:'"My order hasn\'t shipped"',log:'inbox → new message from customer'},
+ {i:'tag',t:'Classify intent',s:'Shipping delay · high confidence',log:'classify → intent=shipping_delay'},
+ {i:'db',t:'Look up order',s:'Order system via API',log:'orders.get → status=awaiting_stock'},
+ {i:'pen',t:'Draft reply',s:'Policy-checked, with new ETA',log:'draft → reply with ETA + 10% voucher'},
+ {i:'check',t:'Human approves',s:'Voucher needs sign-off',log:'review → approved by agent lead · sent'}
+];
+const ol=$('#steps'),log=$('#log'),st=$('#runstate');
+ol.innerHTML=steps.map(s=>`<li class="step"><div class="ic">${icon(s.i)}</div><div><b>${s.t}</b><br><span>${s.s}</span></div></li>`).join('');
+const items=[...ol.children];
+let k=0,timer;
+const stamp=n=>{const d=new Date(Date.now()-(steps.length-n)*900);return d.toTimeString().slice(0,8)};
+function render(n){
+ items.forEach((el,j)=>{el.classList.toggle('done',j<n);el.classList.toggle('on',j===n)});
+ log.innerHTML=steps.slice(0,Math.min(n+1,steps.length)).map((s,j)=>{const [a,b]=s.log.split(' → ');return `<div><span class="t">${stamp(j)}</span> <span class="k">${esc(a)}</span> → ${esc(b)}</div>`}).join('');
+ st.textContent=n>=steps.length?'Completed':'Running';
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){render(steps.length)}else{
+ const tick=()=>{render(k);k=k>steps.length?0:k+1;timer=setTimeout(tick,k===0?2600:1500)};
+ tick();
+}
+
+/* contact form */
+const form=$('#form'),done=$('#done');
+const checks=[['f-name',()=>$('#name').value.trim().length>0],['f-email',()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim())],['f-msg',()=>$('#msg').value.trim().length>=10]];
+form.addEventListener('input',e=>{const box=e.target.closest('.bad');if(box){const c=checks.find(x=>x[0]===box.id);if(c&&c[1]())box.classList.remove('bad')}});
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ let first=null;
+ for(const [id,ok] of checks){const box=document.getElementById(id);const good=ok();box.classList.toggle('bad',!good);if(!good&&!first)first=box.querySelector('input,textarea')}
+ if(first){first.focus();return}
+ const body=`Name: ${$('#name').value.trim()}\nEmail: ${$('#email').value.trim()}\nCompany: ${$('#company').value.trim()||'-'}\nInterested in: ${$('#interest').value}\n\n${$('#msg').value.trim()}`;
+ const href='mailto:hello@latticeworks.example?subject='+encodeURIComponent('Enquiry from '+$('#name').value.trim())+'&body='+encodeURIComponent(body);
+ done.innerHTML=`Your email app should open with this message ready to send. If it doesn't, copy it and email <b>hello@latticeworks.example</b>.<br><button type="button" class="btn" id="copy">Copy message</button>`;
+ done.classList.add('show');
+ $('#copy').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(body);ev.target.textContent='Copied'}catch{ev.target.textContent='Copy not allowed here'}});
+ location.href=href;
+});
+}
+</script>
+</body>
+</html>
