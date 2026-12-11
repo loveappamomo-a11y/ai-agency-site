@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lattice Works — AI agents for real operations</title>
-<meta name="claude:search" content="A one-page marketing website for an AI agency that designs, builds and runs AI agents and automations for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
+<meta name="claude:search" content="A one-page marketing website for an AI agency that designs, builds and runs AI agents and automations for businesses. Visitors read about services, the delivery process, engagement options and FAQs, and send an enquiry through a contact form. Sleek monochrome tech look with a mint accent and a live animated agent workflow in the hero, like a modern SaaS or consultancy landing page, with bold motion: an animated headline, glowing tilt cards and a scrolling capability strip. The hero and dark sections have an interactive dot-grid background that lights up and connects to the pointer, with signals travelling along the grid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -72,6 +72,9 @@ nav .btn{min-height:44px}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
 @media(max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+#svc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){#svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#svc{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .card .ic{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
 .card .ic svg{width:22px;height:22px}
@@ -131,6 +134,33 @@ form .btn{background:var(--ink);color:var(--bg);border-color:var(--ink);justify-
 footer{background:#0a0a0a;color:#a8a8a8;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer .logo{color:#f2f2f2}
+/* bold layer: headline rise, glowing border, tilt cards, magnetic buttons, strip, progress */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#1f9d5c,var(--mint));z-index:30;pointer-events:none}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);filter:blur(6px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 120ms)}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+.run{position:relative}
+.run::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 62%,var(--mint) 78%,#fff 82%,var(--mint) 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+.run::after{content:"";position:absolute;inset:auto 8% -40px;height:80px;background:radial-gradient(closest-side,rgba(31,157,92,.45),transparent);filter:blur(20px);z-index:-1;pointer-events:none}
+@keyframes spin{to{--ang:360deg}}
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn.solid::after,.plan.feat .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn.solid:hover::after,.plan.feat .btn:hover::after{transform:translateX(120%)}
+.card{position:relative;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,#1f9d5c 16%,transparent),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.dark .card::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(184,245,208,.14),transparent 60%)}
+.card:hover::before{opacity:1}
+.card:hover{border-color:color-mix(in srgb,#1f9d5c 55%,var(--line));box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.card>*{position:relative}
+.plan.feat{box-shadow:0 0 0 1px var(--mint),0 0 40px -8px rgba(184,245,208,.35)}
+.strip{background:var(--panel);color:#f2f2f2;overflow:hidden;border-block:1px solid #222;padding:18px 0}
+.strip div{display:flex;width:max-content;animation:slide 38s linear infinite}
+.strip span{font:600 clamp(18px,2.2vw,26px)/1 "Space Grotesk",sans-serif;padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.strip span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.strip:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.step.on{box-shadow:0 0 0 1px var(--mint),0 0 28px -6px rgba(184,245,208,.6)}
+@media(prefers-reduced-motion:reduce){h1 .w{opacity:1;transform:none;filter:none;animation:none}.run::before,.strip div{animation:none}.prog{display:none}}
 /* reactive lattice background */
 .fxhost{position:relative;isolation:isolate;overflow:hidden}
 .fxhost>.wrap{position:relative;z-index:1}
@@ -139,6 +169,7 @@ footer .logo{color:#f2f2f2}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .rv[data-from=top]{transform:translateY(-36px)}
 .rv.in{opacity:1;transform:none}
+.card.rv.in:hover{transition:transform .2s ease-out,box-shadow .25s,border-color .25s;transition-delay:0s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -156,6 +187,7 @@ footer .logo{color:#f2f2f2}
  <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4v16M10 4v16M4 10h16M4 16h16"/><circle cx="17" cy="7" r="2.2" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
+<div class="prog" id="prog" aria-hidden="true"></div>
 <nav aria-label="Main">
  <div class="wrap">
   <a class="logo" href="#top"><svg width="24" height="24"><use href="#i-logo"/></svg>Lattice Works</a>
@@ -167,7 +199,7 @@ footer .logo{color:#f2f2f2}
 <header class="hero band fxhost" id="top">
  <div class="wrap">
   <div class="top">
-   <h1>AI agents that do real work inside your business.</h1>
+   <h1 id="headline">AI agents that do real work inside your business.</h1>
    <div>
     <p>We design, build and run AI agents and automations that plug into the tools your team already uses — with measured accuracy, human sign-off where it matters, and code you own.</p>
     <div class="cta"><a class="btn solid" href="#contact">Book a discovery call</a><a class="btn" href="#process">See how we work</a></div>
@@ -182,6 +214,8 @@ footer .logo{color:#f2f2f2}
   </div>
  </div>
 </header>
+
+<div class="strip" aria-label="What we work with"><div id="strip"></div></div>
 
 <main>
 <section class="band" id="services">
@@ -344,6 +378,28 @@ function lattice(host,opt){
 const fine=matchMedia('(pointer:fine)').matches;
 lattice($('#top'),{gap:fine?26:30,reach:fine?170:130,dot:1.2,base:.24,glow:.45,link:.3,push:10,speed:150,every:260,pulse:.7,spot:.07});
 lattice($('#engage'),{color:'#b8f5d0',gap:30,reach:190,dot:1.1,base:.16,glow:.6,link:.4,push:8,speed:130,every:420,pulse:.9,spot:.08});
+
+/* bold layer */
+{
+ const h=$('#headline');const words=h.textContent.split(' ');h.setAttribute('aria-label',h.textContent);
+ h.innerHTML=words.map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
+ const caps=['AI agents','Workflow automation','Retrieval and search','Evaluation suites','Human approvals','CRM and helpdesk integrations','Document processing','Monitoring and alerts'];
+ const one=caps.map(c=>`<span>${c}</span>`).join('');$('#strip').innerHTML=one+one;
+ const bar=$('#prog');const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(motion&&fine){
+  for(const c of document.querySelectorAll('.card')){
+   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+    c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-4px)`});
+   c.addEventListener('pointerleave',()=>{c.style.transform=''});
+  }
+  for(const b of document.querySelectorAll('.btn')){
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+   b.addEventListener('pointerleave',()=>{b.style.transform=''});
+  }
+ }
+}
 
 /* scroll reveal, both directions */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
