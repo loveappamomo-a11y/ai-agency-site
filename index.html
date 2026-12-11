@@ -298,7 +298,7 @@ const services=[
  {i:'bot',t:'AI agents',d:'Agents that read, decide and act across your systems: triaging tickets, processing documents, updating records.',l:['Tool use with your APIs','Human-in-the-loop approvals','Full audit trail']},
  {i:'ads',t:'Facebook ads',d:'We run your Facebook and Instagram campaigns: creative, audiences and budgets, tested and tuned every week.',l:['Ad copy and creative variants','Audience and budget testing','Weekly cost-per-lead reports']},
  {i:'bolt',t:'Instant leads, booked automatically',d:'Every new lead gets a reply within seconds, answers a few qualifying questions and books straight into your calendar.',l:['Instant replies by text and email','Qualifying questions you choose','Booked into your calendar, with reminders']},
- {i:'google',t:'Google ads',d:'Search campaigns that reach people already looking for what you sell, with keywords, ads and bids managed for you.',l:['Keyword and competitor research','Search and Performance Max campaigns','Conversion tracking set up properly']}
+ {i:'google',t:'Google ads: be at the top of search',d:'When people search for what you sell, your business shows up at the top of Google, in the ad spots above the regular results.',l:['Bids tuned for top-of-page placement','Keyword and competitor research','Conversion tracking set up properly']}
 ];
 $('#svc').innerHTML=services.map(s=>`<article class="card"><div class="ic">${icon(s.i)}</div><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 
